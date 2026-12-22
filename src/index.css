@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #25231F;
+  --accent: #C2A477;
+  --bg: #F4F0E8;
+  --surface: #FFFFFF;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--primary);
+  font-family: 'Manrope', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+}
+
+/* Navigation, buttons, labels and small text use DM Sans; running text stays Manrope. */
+header, button, label, dt, input, select, textarea, figcaption, .text-xs, .text-\[11px\] {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+button p {
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid #C2A477;
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-espresso;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 border border-accent bg-accent px-7 py-3.5 font-label text-sm font-semibold uppercase tracking-wider text-primary transition-colors duration-300 hover:bg-espresso hover:text-white;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-ivory/60 px-7 py-3.5 font-label text-sm font-semibold uppercase tracking-wider text-ivory transition-colors duration-300 hover:border-accent hover:text-accent;
+  }
+  .nav-link {
+    @apply relative font-label text-sm font-medium tracking-wide transition-colors duration-300 hover:text-accent;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Portrait phones and tablets: show the whole 16:9 video, with the text below it. */
+@media (orientation: portrait) and (max-width: 1023px) {
+  #home { display: block; min-height: 0; padding-top: 5rem; }
+  #home .hero-media { position: relative; aspect-ratio: 16 / 9; }
+  #home .hero-shade { display: none; }
+  #home .hero-copy { padding-top: 2rem; padding-bottom: 6rem; }
+  #home h1 > span { padding-bottom: 0.1em; }
+}
